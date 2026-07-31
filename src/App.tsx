@@ -18,6 +18,8 @@ import { CodeTerminalHub } from './components/CodeTerminalHub.tsx';
 import DuplicateDetector from './components/DuplicateDetector.tsx';
 import { autoLinkNotes } from './utils/autoLinker.ts';
 import { saveSession, loadSession, clearSession } from './utils/db.ts';
+import { OmniEyeSymbol } from './components/OmniEyeSymbol.tsx';
+import { DaemonLtmSync } from './components/DaemonLtmSync.tsx';
 
 const DEFAULT_CONFIG: MigrationConfig = {
   aiFormatting: true,
@@ -294,7 +296,7 @@ export default function App() {
   };
 
   return (
-    <div id="main-application" className="min-h-screen bg-[#050507] text-slate-300 font-sans antialiased selection:bg-violet-500/20 selection:text-violet-300 relative overflow-x-hidden">
+    <div id="main-application" className="min-h-screen bg-black text-slate-300 font-sans antialiased selection:bg-violet-500/20 selection:text-violet-300 relative overflow-x-hidden">
       
       {/* Immersive deep-space purple ambient gradient */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,#1e1b4b_0%,transparent_60%)] pointer-events-none opacity-50" />
@@ -307,8 +309,9 @@ export default function App() {
         {/* Upper Header and Brand Identity */}
         <header id="main-header" className="h-24 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/5 pb-6 bg-black/20 backdrop-blur-xl -mx-6 px-6 rounded-2xl">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-violet-600 flex items-center justify-center shadow-[0_0_20px_rgba(124,58,237,0.5)]">
-              <span className="text-white font-bold text-xl font-mono">O</span>
+            <div className="relative group flex items-center justify-center">
+              <div className="absolute inset-0 rounded-full bg-violet-500/20 blur-md group-hover:bg-violet-500/30 transition-all duration-300"></div>
+              <OmniEyeSymbol size={52} className="relative z-10 drop-shadow-[0_0_15px_rgba(168,85,247,0.4)] hover:scale-105 transition-transform duration-300 cursor-pointer" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -532,6 +535,10 @@ export default function App() {
               <ObsidianExporter 
                 convertedNotes={convertedNotes.filter(n => !excludedNoteIds.includes(n.id))} 
                 onComplete={() => {}} 
+              />
+
+              <DaemonLtmSync 
+                convertedNotes={convertedNotes.filter(n => !excludedNoteIds.includes(n.id))} 
               />
 
               <div className="flex justify-between pt-4">

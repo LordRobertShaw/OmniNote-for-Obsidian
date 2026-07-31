@@ -6,3 +6,122 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+/* ==========================================================================
+   Pitch Black Aesthetic Global Override (#000000)
+   ========================================================================== */
+
+body, 
+#root, 
+#main-application {
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+/* Remove soft gradients or ambient glow underlays for a pure absolute black space */
+.pointer-events-none.opacity-50,
+.blur-3xl {
+  display: none !important;
+}
+
+/* 
+   Force all panel containers, upload dropzones, custom cards, 
+   and settings modules to have an absolute solid #000000 backdrop.
+*/
+.bg-white\/5, 
+.bg-slate-900\/40, 
+.bg-slate-950\/40, 
+.bg-black\/20, 
+.bg-black\/40, 
+.bg-\[\#050507\],
+.bg-slate-900,
+.bg-slate-950,
+.bg-violet-950\/30,
+.bg-violet-500\/5,
+.bg-emerald-500\/10,
+.bg-red-950\/20,
+#step-navigation,
+#drag-drop-zone,
+#sync-settings-card,
+#duplicate-detector-banner,
+#notes-review-workspace,
+#code-terminal-hub,
+#obsidian-exporter-card,
+.bg-zinc-950,
+.bg-zinc-900,
+.bg-zinc-900\/50 {
+  background-color: #000000 !important;
+  background-image: none !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Clear backdrop filters for clean, high-performance solid rendering */
+.backdrop-blur-md, 
+.backdrop-blur-xl {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Style all forms, input fields, selects, and textareas in solid Pitch Black */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="search"],
+textarea,
+select,
+option {
+  background-color: #000000 !important;
+  color: #f1f5f9 !important; /* Slate 100 */
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 0.75rem !important; /* 12px rounded */
+  transition: all 0.2s ease-in-out !important;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: #475569 !important; /* Slate 600 */
+}
+
+input[type="text"]:hover,
+textarea:hover,
+select:hover {
+  border-color: rgba(139, 92, 246, 0.5) !important; /* violet-500 */
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  border-color: #8b5cf6 !important; /* violet-500 */
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2) !important;
+  outline: none !important;
+}
+
+/* Checkbox alignment & base style override */
+input[type="checkbox"] {
+  background-color: #000000 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Style Code Blocks & Terminal interfaces in absolute black */
+pre, 
+code,
+.font-mono {
+  background-color: #000000 !important;
+}
+
+/* Custom scrollbars inside textareas and scrollable fields */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e1b4b;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4c1d95;
+}
+
+
